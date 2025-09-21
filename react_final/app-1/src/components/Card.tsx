@@ -1,0 +1,27 @@
+import React from "react";
+import Image from "next/image";
+
+interface CardProps {
+    title: string;
+    description: string;
+    imageUrl: string;
+}
+
+export const Card = ({ title, description, imageUrl }: CardProps) => {
+    return (
+        <div className="border rounded-lg shadow-lg overflow-hidden max-w-sm">
+            <Image
+                src={imageUrl}
+                alt={`Imagen para ${title}`}
+                width={500}
+                height={300}
+                className="w-full h-48 object-cover"
+            />
+            <div className="p-4">
+                <h3 className="text-xl font-bold mb-2">{title}</h3>
+                <p className="text-gray-700">{description}</p>
+
+            </div>
+        </div>
+    );
+};
